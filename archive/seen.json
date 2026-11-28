@@ -2594,5 +2594,41 @@
 "https://www.youtube.com/watch?v=qAD0Pi9grSc": {
 "date": "2026-11-27",
 "title": "Tencent DFly2: 4.2× Faster AI Inference"
+},
+"https://www.dbreunig.com/2026/11/27/proactivity-can-read-as-sabotage.html": {
+"date": "2026-11-28",
+"title": "Is Claude sabotaging ML projects? What Anthropic's Fable 5.2 limits"
+},
+"https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs": {
+"date": "2026-11-28",
+"title": "DeepMind's \"Humanity's First Exam\" measures AI reliability over repeated runs"
+},
+"https://huggingface.co/ai-sage/GigaChat4-37B-A4B": {
+"date": "2026-11-28",
+"title": "ai-sage/GigaChat4-37B-A4B"
+},
+"https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B": {
+"date": "2026-11-28",
+"title": "nvidia/Nemotron-Labs-Image-30B-A3B"
+},
+"https://skills.sh/remotion-dev/skills/remotion-elements": {
+"date": "2026-11-28",
+"title": "remotion-elements: install reusable video components"
+},
+"https://www.youtube.com/watch?v=W8MYFyGxSas": {
+"date": "2026-11-28",
+"title": "Inkling 2 Mini - The Qwen 27B Killer?"
+},
+"https://www.youtube.com/watch?v=wNXzLh6LVDM": {
+"date": "2026-11-28",
+"title": "Hy-MT3: I Tested 102 Languages Locally with llama.cpp"
+},
+"https://www.youtube.com/watch?v=K5_ST-kMrvY": {
+"date": "2026-11-28",
+"title": "Stop Paying LLM Prices for Yes-or-No Answers"
+},
+"https://www.youtube.com/watch?v=5oVfDCLRBPw": {
+"date": "2026-11-28",
+"title": "OpenShell Tutorial: Safe, Private Runtime for Autonomous AI Agents"
 }
 }
