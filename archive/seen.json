@@ -2630,5 +2630,45 @@
 "https://www.youtube.com/watch?v=5oVfDCLRBPw": {
 "date": "2026-11-28",
 "title": "OpenShell Tutorial: Safe, Private Runtime for Autonomous AI Agents"
+},
+"https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations": {
+"date": "2026-11-29",
+"title": "Code-driven illustrations beat image models for useful graphics"
+},
+"https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data": {
+"date": "2026-11-29",
+"title": "Amateur astronomers use Codex and GPT-6.2 Astra to hunt exoplanets"
+},
+"https://github.com/google-gemini/demolab": {
+"date": "2026-11-29",
+"title": "google-gemini/demolab"
+},
+"https://github.com/DeadInternetStudios/100x-engineer-skill": {
+"date": "2026-11-29",
+"title": "DeadInternetStudios/100x-engineer-skill"
+},
+"https://github.com/anomalyco/opencode-rune": {
+"date": "2026-11-29",
+"title": "anomalyco/opencode-rune"
+},
+"https://huggingface.co/ai-sage/GigaChat4-708B-A41B": {
+"date": "2026-11-29",
+"title": "ai-sage/GigaChat4-708B-A41B"
+},
+"https://skills.sh/remotion-dev/skills/remotion-maps": {
+"date": "2026-11-29",
+"title": "remotion-maps: map animation techniques for Remotion"
+},
+"https://www.youtube.com/watch?v=DQwcuXgAIA0": {
+"date": "2026-11-29",
+"title": "Your LLM Judge Is Hallucinating Too"
+},
+"https://www.youtube.com/watch?v=N3lMEjynpr8": {
+"date": "2026-11-29",
+"title": "Is Context Rot Still Real? I Tested All 5 Failure Modes"
+},
+"https://www.youtube.com/watch?v=IsWEWB-Ownk": {
+"date": "2026-11-29",
+"title": "Watch My AI Software Factory Ship Your Ideas LIVE"
 }
 }
