@@ -2670,5 +2670,37 @@
 "https://www.youtube.com/watch?v=IsWEWB-Ownk": {
 "date": "2026-11-29",
 "title": "Watch My AI Software Factory Ship Your Ideas LIVE"
+},
+"https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview": {
+"date": "2026-11-30",
+"title": "Bel-0: first LLM running on fully homomorphic encryption, in public preview"
+},
+"https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google": {
+"date": "2026-11-30",
+"title": "Amazon adds Quick Docs, Sheets and Slides, agents edit with tracked changes"
+},
+"https://huggingface.co/blog/nvidia/autofa": {
+"date": "2026-11-30",
+"title": "NVIDIA AutoFA: open-source toolkit to find why models and agents fail"
+},
+"https://github.com/clipy-recorder/clipy": {
+"date": "2026-11-30",
+"title": "clipy-recorder/clipy"
+},
+"https://github.com/sol1560/Captae": {
+"date": "2026-11-30",
+"title": "sol1560/Captae"
+},
+"https://skills.sh/mattpocock/skills/to-tickets": {
+"date": "2026-11-30",
+"title": "to-tickets: turn a plan or spec into blocking-aware tickets"
+},
+"https://www.youtube.com/watch?v=438fSpJ-FjE": {
+"date": "2026-11-30",
+"title": "Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley"
+},
+"https://www.youtube.com/watch?v=6zJIyE-Wy_8": {
+"date": "2026-11-30",
+"title": "The True Cost of AI Coding — Scott Tolinski"
 }
 }
