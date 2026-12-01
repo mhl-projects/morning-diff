@@ -2702,5 +2702,89 @@
 "https://www.youtube.com/watch?v=6zJIyE-Wy_8": {
 "date": "2026-11-30",
 "title": "The True Cost of AI Coding — Scott Tolinski"
+},
+"https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million": {
+"date": "2026-12-01",
+"title": "Amazon releases Ergo, a 1.1T open-weight coding and agent model"
+},
+"https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously": {
+"date": "2026-12-01",
+"title": "Codex Cloud can now control a browser and desktop to build and test apps"
+},
+"https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise": {
+"date": "2026-12-01",
+"title": "Claude projects beta comes to Team and Enterprise plans"
+},
+"https://www.engadget.com/2331630/cursor-has-been-officially-grok-ified": {
+"date": "2026-12-01",
+"title": "Cursor is now Grok Build, rewritten and faster"
+},
+"https://the-decoder.com/google-is-finally-showing-website-owners-how-much-traffic-ai-powered-search-actually-sends-them": {
+"date": "2026-12-01",
+"title": "Search Console now shows clicks and CTR for AI Overviews and AI Mode"
+},
+"https://blog.google/products-and-platforms/products/search/search-services-history-controls": {
+"date": "2026-12-01",
+"title": "Google adds an opt-out from AI training for Search history"
+},
+"https://allenai.org/blog/olmicro": {
+"date": "2026-12-01",
+"title": "Ai2 Olmicro: five fully open small base models, 275M to 2.7B"
+},
+"https://huggingface.co/blog/allenai/dr-tulu2": {
+"date": "2026-12-01",
+"title": "DR Tulu 2: a 4B open deep research agent trained in simulation"
+},
+"https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra": {
+"date": "2026-12-01",
+"title": "IBM: tuning the agent harness lifts a 120B open model from 19% to 53%"
+},
+"https://blog.github.com/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps": {
+"date": "2026-12-01",
+"title": "GitHub will reject OAuth redirect URIs with a # fragment from Feb 1, 2027"
+},
+"https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains": {
+"date": "2026-12-01",
+"title": "Copilot for JetBrains adds scheduled automations and Foundry models"
+},
+"https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience": {
+"date": "2026-12-01",
+"title": "GitHub introduces org and enterprise platform limits on January 5, 2027"
+},
+"https://blog.github.com/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026": {
+"date": "2026-12-01",
+"title": "Claude Opus 4.8 (fast) removed from GitHub Copilot"
+},
+"https://github.com/Dpro-at/Girru": {
+"date": "2026-12-01",
+"title": "Dpro-at/Girru"
+},
+"https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B": {
+"date": "2026-12-01",
+"title": "mistralai/Mistral-Multimodal-Embed-1B"
+},
+"https://huggingface.co/ibm-granite/granite-docling-v2-2b": {
+"date": "2026-12-01",
+"title": "ibm-granite/granite-docling-v2-2b"
+},
+"https://huggingface.co/baidu/Unlimited-SVG": {
+"date": "2026-12-01",
+"title": "baidu/Unlimited-SVG"
+},
+"https://www.youtube.com/watch?v=JlOGuapN_5k": {
+"date": "2026-12-01",
+"title": "Cooking with Codex: Ep. 2"
+},
+"https://www.youtube.com/watch?v=2fAIteEUQTU": {
+"date": "2026-12-01",
+"title": "This Skill made my AI Limits 3X Longer!!"
+},
+"https://www.youtube.com/watch?v=9ItesPWfzkk": {
+"date": "2026-12-01",
+"title": "Clipstral from Mistral: Search Images and Videos Locally in 10 Languages"
+},
+"https://www.youtube.com/watch?v=RxhG9QCs7bI": {
+"date": "2026-12-01",
+"title": "How Google Fixed Post-Training for Gemini 4 Neon, Hydrogen, and Carbon"
 }
 }
