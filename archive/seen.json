@@ -2786,5 +2786,77 @@
 "https://www.youtube.com/watch?v=RxhG9QCs7bI": {
 "date": "2026-12-01",
 "title": "How Google Fixed Post-Training for Gemini 4 Neon, Hydrogen, and Carbon"
+},
+"https://huggingface.co/blog/qwen4": {
+"date": "2026-12-04",
+"title": "Qwen4-35B-A3B arrives under Apache-2.0 with day-0 llama.cpp and vLLM support"
+},
+"https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates": {
+"date": "2026-12-04",
+"title": "Gemini API lets agents change system instructions and tools mid-session without breaking the cache"
+},
+"https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans": {
+"date": "2026-12-04",
+"title": "Copilot code review now flags vulnerable and badly licensed dependencies in the PR that adds them"
+},
+"https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot": {
+"date": "2026-12-04",
+"title": "Copilot adds 17 more MCP connectors, including Semgrep, Sanity, Cypress and Azure DevOps"
+},
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate": {
+"date": "2026-12-04",
+"title": "Gemini 4 Live and Live Translate: 3x lower audio latency, 70+ languages"
+},
+"https://blog.github.com/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available": {
+"date": "2026-12-04",
+"title": "Copilot SDK server-to-server authentication is generally available"
+},
+"https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress": {
+"date": "2026-12-04",
+"title": "Automattic buys Miles, an AI design agent that exports WordPress block themes"
+},
+"https://github.com/openai/mcpfs": {
+"date": "2026-12-04",
+"title": "OpenAI mcpfs mounts MCP servers as a read-only filesystem"
+},
+"https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers": {
+"date": "2026-12-04",
+"title": "Google releases MedGemma 2 as an open model that runs offline"
+},
+"https://huggingface.co/blog/allenai/molmo3": {
+"date": "2026-12-04",
+"title": "Molmo 3: open vision-language model with 3D grounding and distance estimates"
+},
+"https://the-decoder.com/nsa-cisa-and-oncd-warn-of-ai-risks-to-current-encryption-systems": {
+"date": "2026-12-04",
+"title": "NSA and CISA warn AI may threaten current encryption; tech firms back a faster move to PQC"
+},
+"https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview": {
+"date": "2026-12-04",
+"title": "GitHub opens SHA-256 Git repositories in public preview"
+},
+"https://github.com/microsoft/FreeHand": {
+"date": "2026-12-04",
+"title": "microsoft/FreeHand"
+},
+"https://huggingface.co/Qwen/Qwen4-35B-A3B": {
+"date": "2026-12-04",
+"title": "Qwen/Qwen4-35B-A3B"
+},
+"https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B": {
+"date": "2026-12-04",
+"title": "openbmb/MiniCPM5-15B-A2.5B"
+},
+"https://www.youtube.com/watch?v=u97zh6Rx8to": {
+"date": "2026-12-04",
+"title": "Should This Merge? — Itamar Friedman, Qodo"
+},
+"https://www.youtube.com/watch?v=hUCn9ZnXujQ": {
+"date": "2026-12-04",
+"title": "Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM"
+},
+"https://www.youtube.com/watch?v=5cLSqc4i3WY": {
+"date": "2026-12-04",
+"title": "What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs"
 }
 }
