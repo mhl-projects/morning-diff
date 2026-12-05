@@ -2858,5 +2858,37 @@
 "https://www.youtube.com/watch?v=5cLSqc4i3WY": {
 "date": "2026-12-04",
 "title": "What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs"
+},
+"https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings": {
+"date": "2026-12-05",
+"title": "Chrome will distrust ECDSA P-256 root and intermediate certificates from March 15, 2027"
+},
+"https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga": {
+"date": "2026-12-05",
+"title": "New GitHub Apps and OAuth apps must use expiring user tokens from January 5, 2027"
+},
+"https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases": {
+"date": "2026-12-05",
+"title": "VS Code Copilot November releases: Browser Use, Inbox mode, remote Dev Containers"
+},
+"https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview": {
+"date": "2026-12-05",
+"title": "GitHub Code Quality adds a repository code coverage view (public preview)"
+},
+"https://github.com/thesysdev/openui": {
+"date": "2026-12-05",
+"title": "thesysdev/openui"
+},
+"https://github.com/andrewyng/openworker": {
+"date": "2026-12-05",
+"title": "andrewyng/openworker"
+},
+"https://huggingface.co/black-forest-labs/flung-8b": {
+"date": "2026-12-05",
+"title": "black-forest-labs/flung-8b"
+},
+"https://www.youtube.com/watch?v=HyOg_PdrvGg": {
+"date": "2026-12-05",
+"title": "Getting started with dots"
 }
 }
