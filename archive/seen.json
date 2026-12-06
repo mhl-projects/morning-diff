@@ -2890,5 +2890,53 @@
 "https://www.youtube.com/watch?v=HyOg_PdrvGg": {
 "date": "2026-12-05",
 "title": "Getting started with dots"
+},
+"https://www.anthropic.com/news/joint-statement-cryptography": {
+"date": "2026-12-06",
+"title": "OpenAI and Anthropic: AI found weaknesses in internet cryptography"
+},
+"https://simonwillison.net/2026/Dec/5/datasette-agent": {
+"date": "2026-12-06",
+"title": "Datasette Agent: an AI assistant for analyzing SQLite data"
+},
+"https://github.com/superdurable/dex": {
+"date": "2026-12-06",
+"title": "superdurable/dex"
+},
+"https://github.com/RinDig/icm-architect": {
+"date": "2026-12-06",
+"title": "RinDig/icm-architect"
+},
+"https://github.com/Infisical/infisical": {
+"date": "2026-12-06",
+"title": "Infisical/infisical"
+},
+"https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF": {
+"date": "2026-12-06",
+"title": "unsloth/Qwen4-35B-A3B-GGUF"
+},
+"https://huggingface.co/LumineResearch/Lumine2": {
+"date": "2026-12-06",
+"title": "LumineResearch/Lumine2"
+},
+"https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8": {
+"date": "2026-12-06",
+"title": "PaddlePaddle/PaddleOCR-VL-1.8"
+},
+"https://www.youtube.com/watch?v=lOqIh3iZy6U": {
+"date": "2026-12-06",
+"title": "Docker made a VM?? (Docker Sandboxes)"
+},
+"https://www.youtube.com/watch?v=AMtUYlYybSw": {
+"date": "2026-12-06",
+"title": "Qwen4 35B-A3B vs Inkling 2 Mini: 6 Real Tests, One Clear Winner"
+},
+"https://www.youtube.com/watch?v=DkNUoPbqdQ4": {
+"date": "2026-12-06",
+"title": "Your prompts should feel delusional"
+},
+"https://www.youtube.com/watch?v=lkPs6mIl71o": {
+"date": "2026-12-06",
+"title": "Looped Qwen4-35B-A3B Locally: Does Thinking in Loops Make It Better?"
 }
 }
