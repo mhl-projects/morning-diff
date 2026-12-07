@@ -2938,5 +2938,41 @@
 "https://www.youtube.com/watch?v=lkPs6mIl71o": {
 "date": "2026-12-06",
 "title": "Looped Qwen4-35B-A3B Locally: Does Thinking in Loops Make It Better?"
+},
+"https://simonwillison.net/2026/Dec/6/datasette-apps": {
+"date": "2026-12-07",
+"title": "Datasette Apps: custom HTML+JS apps inside Datasette"
+},
+"https://github.com/ibelick/skills": {
+"date": "2026-12-07",
+"title": "ibelick/skills"
+},
+"https://github.com/xikhar/pixelcore": {
+"date": "2026-12-07",
+"title": "xikhar/pixelcore"
+},
+"https://github.com/jesdga95/basalt": {
+"date": "2026-12-07",
+"title": "jesdga95/basalt"
+},
+"https://github.com/bilalgursen/liquid-glass": {
+"date": "2026-12-07",
+"title": "bilalgursen/liquid-glass"
+},
+"https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF": {
+"date": "2026-12-07",
+"title": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+},
+"https://www.youtube.com/watch?v=a2IIvKkxeis": {
+"date": "2026-12-07",
+"title": "Qwen4-35B-A3B GSQ-RCO GGUF locally: 1.35x faster with MTP"
+},
+"https://www.youtube.com/watch?v=u-Gy1PQ4dYw": {
+"date": "2026-12-07",
+"title": "Inference Engineering for Coding Agents"
+},
+"https://www.youtube.com/watch?v=_uyN-ie7L9g": {
+"date": "2026-12-07",
+"title": "Machine Trust: designing for agents that act beyond what people can inspect"
 }
 }
