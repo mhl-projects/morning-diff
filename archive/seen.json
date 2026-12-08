@@ -2974,5 +2974,81 @@
 "https://www.youtube.com/watch?v=_uyN-ie7L9g": {
 "date": "2026-12-07",
 "title": "Machine Trust: designing for agents that act beyond what people can inspect"
+},
+"https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost": {
+"date": "2026-12-08",
+"title": "Copilot Fusion: GitHub picks models per turn, tops a coding-agent index"
+},
+"https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent": {
+"date": "2026-12-08",
+"title": "Anthropic's guide to taking AI agents to production: check if simple code will do"
+},
+"https://cursor.com/changelog/multiplayer-slack": {
+"date": "2026-12-08",
+"title": "Cursor cloud agents go multiplayer in Slack, Teams, Linear, GitHub and Jira"
+},
+"https://huggingface.co/blog/ssh-post-quantum": {
+"date": "2026-12-08",
+"title": "Hugging Face rotates SSH host keys on Dec 9 and adds post-quantum SSH"
+},
+"https://cohere.com/blog/transcribe-2": {
+"date": "2026-12-08",
+"title": "Cohere Transcribe 2 and Nano: top open-weight speech recognition, Apache 2.0"
+},
+"https://simonwillison.net/2026/Dec/7/transcribe-2": {
+"date": "2026-12-08",
+"title": "Simon Willison: live transcription web app for Cohere Transcribe 2, built from his phone"
+},
+"https://siddhantkhare.com/writing/nine-strange-things-qwen4-did": {
+"date": "2026-12-08",
+"title": "Why Qwen4 gives different answers at temperature 0 on long prompts"
+},
+"https://vllm.ai/blog/2026-12-07-sleep-whole-gpu": {
+"date": "2026-12-08",
+"title": "vLLM sleep mode can now hand the trainer the whole GPU"
+},
+"https://interoperable-context.org/letter": {
+"date": "2026-12-08",
+"title": "OpenAI, Nvidia, Microsoft and Notion back 'Interoperable Context' for agents"
+},
+"https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027": {
+"date": "2026-12-08",
+"title": "Google and Kaggle: free 5-day AI agent evaluation course, Jan 25-29"
+},
+"https://github.com/MiniMax-AI/MFlashKV": {
+"date": "2026-12-08",
+"title": "MiniMax-AI/MFlashKV"
+},
+"https://github.com/jackwener/OpenCLI": {
+"date": "2026-12-08",
+"title": "jackwener/OpenCLI"
+},
+"https://huggingface.co/CohereLabs/cohere-transcribe-2.0": {
+"date": "2026-12-08",
+"title": "CohereLabs/cohere-transcribe-2.0"
+},
+"https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano": {
+"date": "2026-12-08",
+"title": "CohereLabs/cohere-transcribe-2.0-nano"
+},
+"https://www.youtube.com/watch?v=AnUH-wLTizU": {
+"date": "2026-12-08",
+"title": "I deleted 90% of my harness (And It Got Better)"
+},
+"https://www.youtube.com/watch?v=-K91f75tYjU": {
+"date": "2026-12-08",
+"title": "Claude Has Outgrown Your Claude Code Setup (Fix This Now)"
+},
+"https://www.youtube.com/watch?v=BLXKd0IUqM8": {
+"date": "2026-12-08",
+"title": "One Rule, One Throwaway Skill: Agent Migrations with ast-grep"
+},
+"https://www.youtube.com/watch?v=8YHbaulLXAM": {
+"date": "2026-12-08",
+"title": "I Tested IBM's Free Docling V2 Models on 110 Pages"
+},
+"https://www.youtube.com/watch?v=ICptdNWO4S0": {
+"date": "2026-12-08",
+"title": "PHP's biggest defender just rebuilt his life's work in Rust..."
 }
 }
