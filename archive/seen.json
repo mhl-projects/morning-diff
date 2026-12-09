@@ -3050,5 +3050,85 @@
 "https://www.youtube.com/watch?v=ICptdNWO4S0": {
 "date": "2026-12-08",
 "title": "PHP's biggest defender just rebuilt his life's work in Rust..."
+},
+"https://claude.dev/blog/unhobbling-agent-harnesses": {
+"date": "2026-12-09",
+"title": "Anthropic: stop over-engineering your agent harness"
+},
+"https://claude.com/resources/articles/workload-authorization-grant": {
+"date": "2026-12-09",
+"title": "Claude Managed Agents adopt Workload Authorization Grant for agent credentials"
+},
+"https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption": {
+"date": "2026-12-09",
+"title": "Anthropic bans cryptanalysis with Claude, even for verified security researchers"
+},
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3": {
+"date": "2026-12-09",
+"title": "Nano Banana 3: Gemini image model with editable layers and transparent backgrounds"
+},
+"https://research.meta.ai/blog/muse-ember-1-1": {
+"date": "2026-12-09",
+"title": "Muse Ember 1.1: Meta's cheap subagent model, free until Dec 15"
+},
+"https://huggingface.co/blog/harness-adapters-for-all": {
+"date": "2026-12-09",
+"title": "Hugging Face: train harness adapters so open models work better in Pi, Codex CLI and others"
+},
+"https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work": {
+"date": "2026-12-09",
+"title": "Google rolls out Gemini agent for Workspace worldwide, adds 'Minis' sub-agents"
+},
+"https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs": {
+"date": "2026-12-09",
+"title": "Secret scanning for GitHub Actions workflow logs is generally available"
+},
+"https://huggingface.co/blog/recall-eval": {
+"date": "2026-12-09",
+"title": "Hugging Face recall-eval: benchmark your coding-agent memory tool"
+},
+"https://openai.com/index/vulnerability-response-with-ai": {
+"date": "2026-12-09",
+"title": "OpenAI shows how Codex traces a vulnerability across products (NemesIIS in Exchange and SharePoint)"
+},
+"https://ringleader.dev/blog/introducing-ringleader": {
+"date": "2026-12-09",
+"title": "Ringleader: free app to run Claude Code and Codex agents side by side on isolated workstations"
+},
+"https://blog.github.com/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga": {
+"date": "2026-12-09",
+"title": "Dependabot self-hosted runners will need Docker 23+ from February 1, 2027"
+},
+"https://github.com/google/anneal": {
+"date": "2026-12-09",
+"title": "google/anneal"
+},
+"https://github.com/hindsightai/hindsight": {
+"date": "2026-12-09",
+"title": "hindsightai/hindsight"
+},
+"https://huggingface.co/weightspacelabs/theta-3B": {
+"date": "2026-12-09",
+"title": "weightspacelabs/theta-3B"
+},
+"https://www.youtube.com/watch?v=GURwzKssTnk": {
+"date": "2026-12-09",
+"title": "AFK Engineering (Part 1): From Terminal to Remote Agents"
+},
+"https://www.youtube.com/watch?v=8ySD9XA19_Y": {
+"date": "2026-12-09",
+"title": "Build Your Own Agent Harness with eve and Vercel"
+},
+"https://www.youtube.com/watch?v=xs5EmF0Wg_g": {
+"date": "2026-12-09",
+"title": "How Sierra used Codex to test 100+ pull requests"
+},
+"https://www.youtube.com/watch?v=Np09kWcQXzU": {
+"date": "2026-12-09",
+"title": "Nano Banana 3: Built for creative work"
+},
+"https://www.youtube.com/watch?v=wTXFM0jzzpE": {
+"date": "2026-12-09",
+"title": "NVIDIA Just Gave the DGX Spark a Rival…"
 }
 }
