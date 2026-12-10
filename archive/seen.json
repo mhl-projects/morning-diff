@@ -3130,5 +3130,89 @@
 "https://www.youtube.com/watch?v=wTXFM0jzzpE": {
 "date": "2026-12-09",
 "title": "NVIDIA Just Gave the DGX Spark a Rival…"
+},
+"https://blog.github.com/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga": {
+"date": "2026-12-10",
+"title": "GitHub Desktop 4.0: per-account commit identity and Copilot-split commits"
+},
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1": {
+"date": "2026-12-10",
+"title": "Gemini Transcribe 1 and Transcribe Live 1: new speech-to-text models in the Gemini API"
+},
+"https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work": {
+"date": "2026-12-10",
+"title": "Claude Explore: find and remix artifacts your colleagues built"
+},
+"https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents": {
+"date": "2026-12-10",
+"title": "Google AI Ultra plan now works inside OpenCode, Pi, Amp and other coding agents (pilot)"
+},
+"https://x.com/midjourney/status/2130759354194518145": {
+"date": "2026-12-10",
+"title": "Midjourney V9: live previews while you type, 4K upscaler, edit model, thinking mode"
+},
+"https://bfl.ai/blog/flux-3-1-video": {
+"date": "2026-12-10",
+"title": "FLUX 3.1 Video: reference-to-video from images, clips and audio in one request"
+},
+"https://thinkingmachines.ai/news/tinker-serving": {
+"date": "2026-12-10",
+"title": "Tinker Serving public beta: fine-tuned models go straight to an API"
+},
+"https://github.com/MiniMax-AI/minimax-code": {
+"date": "2026-12-10",
+"title": "MiniMax Code: open-source terminal coding agent with SDKs and an ACP server"
+},
+"https://latent.space/p/decision-models-security": {
+"date": "2026-12-10",
+"title": "Decision models as agent guardrails: Gemini, Jev and Clef compared on 1,135 tool calls"
+},
+"https://blog.github.com/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app": {
+"date": "2026-12-10",
+"title": "GitHub Copilot app can create and edit Word, Excel and PowerPoint files"
+},
+"https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga": {
+"date": "2026-12-10",
+"title": "Image generation in GitHub Copilot is generally available"
+},
+"https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga": {
+"date": "2026-12-10",
+"title": "Copilot code review: show only medium and high severity comments"
+},
+"https://x.com/ChatGPT/status/2130424190591533396": {
+"date": "2026-12-10",
+"title": "ChatGPT dots get their own email address"
+},
+"https://huggingface.co/blog/qvac/transcribepsy2": {
+"date": "2026-12-10",
+"title": "TranscribePsy2: open speech recognition for 25 European languages, GGUF builds"
+},
+"https://blog.github.com/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages": {
+"date": "2026-12-10",
+"title": "npm: view and remove organization access to your packages"
+},
+"https://github.com/mksglu/context-mode": {
+"date": "2026-12-10",
+"title": "mksglu/context-mode"
+},
+"https://huggingface.co/Nanbeige/Nanbeige4.3-3B": {
+"date": "2026-12-10",
+"title": "Nanbeige/Nanbeige4.3-3B"
+},
+"https://www.youtube.com/watch?v=pswPMk4qqr4": {
+"date": "2026-12-10",
+"title": "Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now)"
+},
+"https://www.youtube.com/watch?v=8Goad9DKtM0": {
+"date": "2026-12-10",
+"title": "Build decision workflows with Decisions API"
+},
+"https://www.youtube.com/watch?v=82fUvn4OwKY": {
+"date": "2026-12-10",
+"title": "My New Default Local Coder (Opus+Qwen4-35B-A3B) is CRAZY!"
+},
+"https://www.youtube.com/watch?v=c3Zw3I_aowU": {
+"date": "2026-12-10",
+"title": "Building a Safe Software Factory — Andrew Finch, Sonar"
 }
 }
