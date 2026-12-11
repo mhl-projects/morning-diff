@@ -3214,5 +3214,69 @@
 "https://www.youtube.com/watch?v=c3Zw3I_aowU": {
 "date": "2026-12-10",
 "title": "Building a Safe Software Factory — Andrew Finch, Sonar"
+},
+"https://9to5mac.com/2026/12/11/openai-gpt-6-3-astra-announcement": {
+"date": "2026-12-11",
+"title": "GPT-6.3 Astra: OpenAI's new flagship adds a persistent mode for day-long Codex runs"
+},
+"https://www.anthropic.com/news/risk-report-updates": {
+"date": "2026-12-11",
+"title": "Anthropic: 'Model 7' crosses its AI R&D warning threshold, next pretraining delayed to January"
+},
+"https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist": {
+"date": "2026-12-11",
+"title": "Claude Duet leaves preview: Anthropic's work agent, no waitlist, but not yet in the EU"
+},
+"https://openai.com/business/customer-stories/mozilla-firefox-security": {
+"date": "2026-12-11",
+"title": "How Mozilla found 146 Firefox bugs in three weeks with a GPT-6 Cyber agent pipeline"
+},
+"https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot": {
+"date": "2026-12-11",
+"title": "Copilot's programmatic tool calling: the model writes a JS program to chain tool calls"
+},
+"https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga": {
+"date": "2026-12-11",
+"title": "GitHub issue artifacts are GA: attach agent plans, research and HTML mockups to issues"
+},
+"https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills": {
+"date": "2026-12-11",
+"title": "Gemini in Chrome applies your saved skills automatically and lets you create them by chat"
+},
+"https://github.com/langbot-app/LangBot": {
+"date": "2026-12-11",
+"title": "langbot-app/LangBot"
+},
+"https://github.com/QwenLM/Qwen-SVG": {
+"date": "2026-12-11",
+"title": "QwenLM/Qwen-SVG"
+},
+"https://huggingface.co/Amazon-FMR/Ergo": {
+"date": "2026-12-11",
+"title": "Amazon-FMR/Ergo"
+},
+"https://huggingface.co/google/magenta-realtime-3": {
+"date": "2026-12-11",
+"title": "google/magenta-realtime-3"
+},
+"https://www.youtube.com/watch?v=TNUPV_hMCo0": {
+"date": "2026-12-11",
+"title": "My Claude Code Second Brain Saves Me 25+ Hours a Week"
+},
+"https://www.youtube.com/watch?v=DaKNvTaKo6U": {
+"date": "2026-12-11",
+"title": "Google Just Solved AI Coding's Self-Review Problem?"
+},
+"https://www.youtube.com/watch?v=dhlpFrzDyoU": {
+"date": "2026-12-11",
+"title": "Ship More as a Team of One with Kiro Crew"
+},
+"https://www.youtube.com/watch?v=JQ9DVTD6fGw": {
+"date": "2026-12-11",
+"title": "The company that guards your secrets just lost its own"
+},
+"https://www.youtube.com/watch?v=4P4T9fvAsmA": {
+"date": "2026-12-11",
+"title": "What Your AI Doesn't Know: Trends in Agent Searches"
 }
 }
