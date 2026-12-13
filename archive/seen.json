@@ -3306,5 +3306,53 @@
 "https://www.youtube.com/watch?v=PEkRWqhBbl4": {
 "date": "2026-12-12",
 "title": "Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory"
+},
+"https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts": {
+"date": "2026-12-13",
+"title": "Codex Persistent Mode: how to run GPT-6.3 Astra on long tasks unattended"
+},
+"https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk": {
+"date": "2026-12-13",
+"title": "Copilot decision models in public preview: yes/no and scoring calls for scripts, new in CLI and SDK"
+},
+"https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes": {
+"date": "2026-12-13",
+"title": "GPT-6.3 Astra taught itself a robotic microfilm scanner via Computer Use, then saved it as a skill"
+},
+"https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout": {
+"date": "2026-12-13",
+"title": "Game lures like Tetris slowed AI attack agents by 21% in an AWS test"
+},
+"https://github.com/heygen-com/hyperframes": {
+"date": "2026-12-13",
+"title": "heygen-com/hyperframes"
+},
+"https://github.com/msitarzewski/agency-agents": {
+"date": "2026-12-13",
+"title": "msitarzewski/agency-agents"
+},
+"https://github.com/petergpt/cpp-3d-styles": {
+"date": "2026-12-13",
+"title": "petergpt/cpp-3d-styles"
+},
+"https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B": {
+"date": "2026-12-13",
+"title": "ukisai/Swift-Qwen4-35B-A3B"
+},
+"https://skills.sh/heygen-com/hyperframes/reverse-any-video": {
+"date": "2026-12-13",
+"title": "reverse-any-video: rebuild any video as an editable HyperFrames project"
+},
+"https://www.youtube.com/watch?v=8qaJcrhTraA": {
+"date": "2026-12-13",
+"title": "Keep the Harness, Own Your Inference"
+},
+"https://www.youtube.com/watch?v=UexsaUJzmjg": {
+"date": "2026-12-13",
+"title": "What It Takes to Run a Company on Agent Swarms"
+},
+"https://www.youtube.com/watch?v=63vIoQjWhtM": {
+"date": "2026-12-13",
+"title": "HARU-122B: same voice AI, 30x bigger brain"
 }
 }
