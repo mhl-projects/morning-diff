@@ -3354,5 +3354,49 @@
 "https://www.youtube.com/watch?v=63vIoQjWhtM": {
 "date": "2026-12-13",
 "title": "HARU-122B: same voice AI, 30x bigger brain"
+},
+"https://openai.com/index/meet-skydive": {
+"date": "2026-12-14",
+"title": "OpenAI Skydive: voice-controlled computer use in ChatGPT for Mac"
+},
+"https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant": {
+"date": "2026-12-14",
+"title": "Gemini agent rolls out: proactive assistant plus agentic Gemini Live"
+},
+"https://claude.com/resources/articles/make-widgets": {
+"date": "2026-12-14",
+"title": "Claude can now build custom home-screen widgets on iPhone and Android"
+},
+"https://danholloran.me/posts/llm-citations-the-api-guarantees-the-pointer-not-the-claim": {
+"date": "2026-12-14",
+"title": "LLM citations: the API guarantees the quote is real, not that it proves the claim"
+},
+"https://simonwillison.net/2026/Dec/13/shot-scraper-video": {
+"date": "2026-12-14",
+"title": "shot-scraper video: let agents record videos of their own work"
+},
+"https://github.com/cursor/plugins": {
+"date": "2026-12-14",
+"title": "cursor/plugins"
+},
+"https://github.com/KeygraphHQ/shannon": {
+"date": "2026-12-14",
+"title": "KeygraphHQ/shannon"
+},
+"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+"date": "2026-12-14",
+"title": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+},
+"https://www.youtube.com/watch?v=WlCz8NFnyM4": {
+"date": "2026-12-14",
+"title": "AI Evals Explained: Traces, Error Analysis & LLM Judges"
+},
+"https://www.youtube.com/watch?v=TqWEJhxcWzk": {
+"date": "2026-12-14",
+"title": "Agentic Code Review with Omnigent (Databricks)"
+},
+"https://www.youtube.com/watch?v=Cnm1S_POLoI": {
+"date": "2026-12-14",
+"title": "Nanbeige4.3-3B vs MiniCPM5-15B-A2.5B: why the smaller model is slower"
 }
 }
