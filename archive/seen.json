@@ -3398,5 +3398,129 @@
 "https://www.youtube.com/watch?v=Cnm1S_POLoI": {
 "date": "2026-12-14",
 "title": "Nanbeige4.3-3B vs MiniCPM5-15B-A2.5B: why the smaller model is slower"
+},
+"https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents": {
+"date": "2026-12-16",
+"title": "AI-Hulud: a worm that spreads through CLAUDE.md and AGENTS.md files"
+},
+"https://claude.com/changelog/mcp-event-subscriptions-in-claude-code": {
+"date": "2026-12-16",
+"title": "Claude Code can now react to MCP server events (beta)"
+},
+"https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents": {
+"date": "2026-12-16",
+"title": "NVIDIA Nemotron 3.5 Decision: open 8B model for fast agent judgment calls"
+},
+"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2": {
+"date": "2026-12-16",
+"title": "Gemini Decision 2: $0.10 per 1M input tokens, no output-token fees"
+},
+"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4": {
+"date": "2026-12-16",
+"title": "Lyria 4: Google's music model plans a song, then lets you edit sections and stems"
+},
+"https://huggingface.co/blog/diffusersjs": {
+"date": "2026-12-16",
+"title": "Diffusers.js: run image, video and music diffusion models in the browser on WebGPU"
+},
+"https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users": {
+"date": "2026-12-16",
+"title": "Gemini computer use is free on Mac, plus Apple app links and Windows mini-chat"
+},
+"https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option": {
+"date": "2026-12-16",
+"title": "GitHub Copilot computer use now runs in cloud sessions"
+},
+"https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview": {
+"date": "2026-12-16",
+"title": "Pull request artifacts (public preview): attach HTML reports and demos to a PR"
+},
+"https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale": {
+"date": "2026-12-16",
+"title": "Copilot Agent Merge in the cloud now fixes review comments and scan alerts"
+},
+"https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot": {
+"date": "2026-12-16",
+"title": "Kimi K3.1 Pro is now in GitHub Copilot"
+},
+"https://blog.github.com/changelog/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat": {
+"date": "2026-12-16",
+"title": "Copilot /security-review in VS Code can now find passwords with a secret-detection model"
+},
+"https://blog.github.com/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview": {
+"date": "2026-12-16",
+"title": "GitHub code scanning: schedule AI scans of a whole repo weekly"
+},
+"https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus": {
+"date": "2026-12-16",
+"title": "Claude Enterprise 'Auto' router picks Haiku, Sonnet or Opus per chat (beta)"
+},
+"https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass": {
+"date": "2026-12-16",
+"title": "Kling 4.5 Preview: up to 45-second clips with audio in one pass"
+},
+"https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them": {
+"date": "2026-12-16",
+"title": "Test: ChatGPT and Claude often reuse personal details after agreeing to forget them"
+},
+"https://latent.space/p/harbor": {
+"date": "2026-12-16",
+"title": "How Harbor became the standard for AI agent evals (Latent Space)"
+},
+"https://github.com/saadkamal/opensky": {
+"date": "2026-12-16",
+"title": "saadkamal/opensky"
+},
+"https://github.com/openai/plugins": {
+"date": "2026-12-16",
+"title": "openai/plugins"
+},
+"https://github.com/AtomicBot-ai/Atomic-Chat": {
+"date": "2026-12-16",
+"title": "AtomicBot-ai/Atomic-Chat"
+},
+"https://github.com/shanraisshan/claude-code-best-practice": {
+"date": "2026-12-16",
+"title": "shanraisshan/claude-code-best-practice"
+},
+"https://huggingface.co/SteelmanLabs/Dexter-1-0.8B": {
+"date": "2026-12-16",
+"title": "SteelmanLabs/Dexter-1-0.8B"
+},
+"https://huggingface.co/fishaudio/realtime1-mini-thinker": {
+"date": "2026-12-16",
+"title": "fishaudio/realtime1-mini-thinker"
+},
+"https://skills.sh/remotion-dev/skills/remotion-saas": {
+"date": "2026-12-16",
+"title": "remotion-saas: build an app on Remotion"
+},
+"https://www.youtube.com/watch?v=ZI-ptTg3tDE": {
+"date": "2026-12-16",
+"title": "Addy Osmani's workflow for building apps with Claude Code"
+},
+"https://www.youtube.com/watch?v=doT2Ngir3KA": {
+"date": "2026-12-16",
+"title": "Why AI agents break in production, with Inngest's founder"
+},
+"https://www.youtube.com/watch?v=bQp756z71R0": {
+"date": "2026-12-16",
+"title": "PostHog: from 6,000 agent PRs to agents that build features"
+},
+"https://www.youtube.com/watch?v=B8VvqTBBnYE": {
+"date": "2026-12-16",
+"title": "The last model tier list of 2026"
+},
+"https://www.youtube.com/watch?v=rARsboue9Js": {
+"date": "2026-12-16",
+"title": "Nemotron 3.5 Decision 8B run locally: triage, security and routing"
+},
+"https://www.youtube.com/watch?v=uN3W1ZqXeq8": {
+"date": "2026-12-16",
+"title": "Qwen4-35B-A3B vs DeepSeek-V4.1-Flash-1214 on the same three tests"
+},
+"https://www.youtube.com/watch?v=kqsnjxIbCTg": {
+"date": "2026-12-16",
+"title": "Lyria 4 how-to: build a track from audio and edit lyrics"
 }
 }
