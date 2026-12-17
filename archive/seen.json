@@ -3522,5 +3522,69 @@
 "https://www.youtube.com/watch?v=kqsnjxIbCTg": {
 "date": "2026-12-16",
 "title": "Lyria 4 how-to: build a track from audio and edit lyrics"
+},
+"https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium": {
+"date": "2026-12-17",
+"title": "Google launches Gemini Titanium, a cyber-defense model for vetted partners"
+},
+"https://www.androidauthority.com/google-ai-agent-rules-gmail-drive-mcp-30-day-limit-3747088": {
+"date": "2026-12-17",
+"title": "Google forces AI agents onto its MCP servers for Gmail and Drive from Feb 1"
+},
+"https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga": {
+"date": "2026-12-17",
+"title": "GitHub CLI 2.108 issues expiring tokens by default"
+},
+"https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview": {
+"date": "2026-12-17",
+"title": "MCP Apps arrive in the GitHub Copilot app (preview)"
+},
+"https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1": {
+"date": "2026-12-17",
+"title": "Gemini Live 1 and Live Duplex 1: new real-time voice and video models"
+},
+"https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models": {
+"date": "2026-12-17",
+"title": "Meta launches Muse Video 2 and Muse Image 2 with an API"
+},
+"https://simonwillison.net/2026/Dec/16/datasette-enrichments": {
+"date": "2026-12-17",
+"title": "Datasette Enrichments now work with Datasette Agent"
+},
+"https://github.com/walidboulanouar/freefall": {
+"date": "2026-12-17",
+"title": "walidboulanouar/freefall"
+},
+"https://github.com/BitterSecurity/Decepticon": {
+"date": "2026-12-17",
+"title": "BitterSecurity/Decepticon"
+},
+"https://github.com/lymvista/DeskDive": {
+"date": "2026-12-17",
+"title": "lymvista/DeskDive"
+},
+"https://github.com/Leonxlnx/cinetic": {
+"date": "2026-12-17",
+"title": "Leonxlnx/cinetic"
+},
+"https://skills.sh/remotion-dev/skills/remotion-license": {
+"date": "2026-12-17",
+"title": "remotion-license: licensing answers and MCP checkout for Remotion"
+},
+"https://www.youtube.com/watch?v=d9EXwn1Eshs": {
+"date": "2026-12-17",
+"title": "Hands-on Gitar: an AI code verification agent for your CI"
+},
+"https://www.youtube.com/watch?v=UOM938uBhm0": {
+"date": "2026-12-17",
+"title": "How MIXI uses Codex to test games and build internal software"
+},
+"https://www.youtube.com/watch?v=-bL153t2U1M": {
+"date": "2026-12-17",
+"title": "Build a real-time AI avatar with Gemini 4 and LiveKit"
+},
+"https://www.youtube.com/watch?v=QXVfdW31xPY": {
+"date": "2026-12-17",
+"title": "Fish Audio Realtime-1 Mini: open-weight voice agent that knows when to talk"
 }
 }
