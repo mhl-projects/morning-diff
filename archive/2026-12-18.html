@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Morning Diff</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0E10" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Morning Diff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+/* Layout: one clean white column: date headline and brief, sticky tabs, then a wall of posts (two columns on wide screens). */
+:root{
+  --bg:#FFFFFF;--ink:#111317;--ink-2:#3F4450;--muted:#6B7080;--line:#E6E7EA;--press:#F3F4F6;--tile-s:65%;--tile:90%;--tile-ink:36%;--edge:rgba(17,19,23,.07);
+  --accent:#2F6BFF;--warn-bg:#FFF6E0;--warn-ink:#6B4A00;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D0E10;--ink:#EDEEF0;--ink-2:#B9BDC6;--muted:#8C919C;--line:#25282D;--press:#17191C;--tile-s:38%;--tile:19%;--tile-ink:74%;--edge:rgba(255,255,255,.07);--accent:#6F9BFF;--warn-bg:#2E2410;--warn-ink:#F0CE8A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D0E10;--ink:#EDEEF0;--ink-2:#B9BDC6;--muted:#8C919C;--line:#25282D;--press:#17191C;--tile-s:38%;--tile:19%;--tile-ink:74%;--edge:rgba(255,255,255,.07);--accent:#6F9BFF;--warn-bg:#2E2410;--warn-ink:#F0CE8A;color-scheme:dark}
+
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:620px;margin-inline:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.mast{padding-block:22px 24px}
+.mast h1{margin:2px 0 0;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.025em}
+/* Shows or hides the day's highlights; the choice is remembered on this device. */
+.dayrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dayrow>div{min-width:0}
+.briefbtn{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-right:-14px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.briefbtn svg{width:18px;height:18px}
+.briefbtn[aria-expanded="false"] svg{transform:rotate(180deg)}
+.stat{margin-top:4px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.notice{margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--warn-bg);color:var(--warn-ink);font-size:14px}
+/* Today's highlights, each with a topic icon on a softly tinted tile (hue set per topic). */
+.brief{display:grid;gap:12px;margin-block:26px 0;padding-block:20px 22px;list-style:none;font-size:15px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.mast:has(.brief:not([hidden])){padding-bottom:0}
+.brief li,.brief li>a{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start}
+.brief li>a{grid-column:1/-1;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.brief li>a:active{opacity:.7}
+.ico{display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:5px;background:hsl(var(--h) var(--tile-s) var(--tile));color:hsl(var(--h) 55% var(--tile-ink))}
+.ico svg{width:13px;height:13px}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)))}
+.navrow{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 auto -1px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.strip{flex:1;min-width:0;display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.datebtn,.themebtn{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.datebtn{outline:none}
+.themebtn{margin:0 -12px 0 -8px}
+.datebtn svg,.themebtn svg{width:18px;height:18px}
+.datebtn input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:none;opacity:0;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;padding:14px 0 12px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font:inherit;font-size:17px;font-weight:600;letter-spacing:-.012em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.strip button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+section{padding-block:16px 40px;min-height:60vh}
+.empty{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+
+/* Switching tabs slides the new list in from the side you're moving to. */
+main{overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){
+  .in-next{animation:in-next .24s ease-out}
+  .in-prev{animation:in-prev .24s ease-out}
+}
+@keyframes in-next{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes in-prev{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+
+/* Wall of posts */
+.wall{display:grid;gap:34px;margin-top:6px}
+.post{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a.post:active{opacity:.7}
+.media{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:5px;background:var(--press);outline:1px solid var(--edge);outline-offset:-1px}
+.media img{display:block;width:100%;height:100%;object-fit:cover}
+.media img.fit{object-fit:contain;background:#FFFFFF}
+.kind{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:rgba(10,11,13,.78);color:#FFFFFF;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.kind svg{flex:none;width:12px;height:12px;margin-left:-2px}
+.post-body{display:grid;gap:5px;padding-top:12px}
+.post-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12.5px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
+.post-src{min-width:0;overflow-wrap:anywhere}
+.t{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.012em;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.t .own,.reader-title .own{font-weight:400;color:var(--muted)}
+.b{font-size:15px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+@media (min-width:760px){
+  .wrap,.navrow,.band .band-in{max-width:1000px}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:40px 28px}
+}
+
+.band,.mast{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{border-top:1px solid var(--line)}
+.mast{border-bottom:1px solid var(--line)}
+.band-in{max-width:620px;margin-inline:auto}
+/* Wider screens: header, highlights and tabs run edge to edge with their content lined up with the posts,
+   which sit in two and then three columns. Phones keep the single column above. */
+@media (min-width:760px){
+  html{overflow-x:clip}
+  .mast,.band,nav{margin-inline:calc(50% - 50vw)}
+  .mast,.band{padding-inline:calc(50vw - 50%)}
+  .mast h1{font-size:36px}
+  .reader-title{font-size:28px}
+  .strip button{font-size:16px}
+  .reader-bar .reader-close{line-height:1.6} /* keeps the reader bar as tall as the 16px tabs */
+}
+@media (min-width:1100px){
+  .wrap,.navrow,.band .band-in{max-width:1180px}
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px}
+}
+@media (hover:hover){a.post:hover .t,.brief a:hover span:last-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+.install{display:flex;align-items:center;gap:12px;padding-block:18px}
+.install img{flex:none;width:36px;height:36px;border-radius:9px}
+/* The white app icon would vanish on the white page: show the dark one there, the white one in dark mode. */
+.install .on-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .install .on-light{display:none}:root:not([data-theme="light"]) .install .on-dark{display:block}}
+:root[data-theme="dark"] .install .on-light{display:none}
+:root[data-theme="dark"] .install .on-dark{display:block}
+.install-copy{flex:1;min-width:0}
+.install-title{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.install-text{font-size:13px;line-height:1.45;color:var(--muted)}
+.install-yes{flex:none;padding:7px 16px;border:1px solid var(--line);border-radius:5px;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+/* Reader: a picked item's key points in the app's own design; the original is one tap away. */
+.reader{position:fixed;inset:0;z-index:30;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+/* Built like the section tabs (same padding, line box and hairline), so opening an item doesn't shift the bar. */
+.reader-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.reader-bar-in{display:flex;max-width:620px;margin:0 auto -1px}
+.reader-close{display:inline-flex;align-items:center;gap:4px;margin-left:-6px;padding:14px 10px 12px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;line-height:1.7;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.reader-close svg{width:22px;height:22px}
+@media (display-mode:standalone){body::before{z-index:40;border-bottom:1px solid var(--line)}} /* installed app: a hairline under the phone's status bar */
+.reader-in{max-width:620px;margin:0 auto;padding-top:22px} /* the image sits as far below the bar as the first post below the tabs */
+.reader-in .post-meta{margin-top:14px}
+.reader-title{margin:20px 0 0;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.015em;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.lead{margin:10px 0 0;font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.points{display:grid;gap:10px;margin:18px 0 0;padding:18px 0 0 18px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--ink);text-wrap:pretty}
+.points li::marker{color:var(--muted)}
+.original{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:28px;padding:12px 18px;border-radius:5px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.original:active{opacity:.85}
+.original svg{flex:none;width:15px;height:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="hunk">
+      <div class="dayrow"><div><h1 id="day"></h1><div class="stat" id="stat"></div></div><button type="button" class="briefbtn" id="briefBtn" aria-controls="brief" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10 8 6l4 4"/></svg></button></div>
+      <ul class="brief band" id="brief" hidden></ul>
+    </div>
+    <div class="notice" id="notice" hidden></div>
+  </header>
+  <div id="top"></div>
+  <nav aria-label="Sections">
+    <div class="navrow">
+      <div class="strip" id="tabs" role="tablist"></div>
+      <label class="datebtn" title="Open a past day">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>
+        <input type="date" id="pick" aria-label="Open a past day">
+      </label>
+      <button type="button" class="themebtn" id="themeBtn" title="Switch light or dark" aria-label="Switch light or dark">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="M8 2.25a5.75 5.75 0 0 1 0 11.5z" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </nav>
+  <main id="main"></main>
+  <aside class="band" id="install" hidden>
+    <div class="band-in install">
+      <img class="on-light" src="assets/icon-dark-192.png" alt="" width="36" height="36"><img class="on-dark" src="assets/icon-192.png?v=2" alt="" width="36" height="36">
+      <div class="install-copy">
+        <div class="install-title">Get the Morning Diff app</div>
+        <div class="install-text" id="installText">One tap from your home screen</div>
+      </div>
+      <button type="button" class="install-yes" id="installBtn">Install</button>
+    </div>
+  </aside>
+</div>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader-bar"><div class="reader-bar-in"><button type="button" class="reader-close" id="readerClose"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span id="readerBack">Back</span></button></div></div>
+  <div class="reader-in" id="readerBody"></div>
+</div>
+
+<script id="data" type="application/json">{"updatedAt": "2026-12-18T09:56:03Z", "brief": [{"icon": "code", "text": "Claude Code best practices now about setup, not prompts", "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"}, {"icon": "model", "text": "Mistral 5 Nano and Flash open weights released", "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"}, {"icon": "news", "text": "Claude voice can run tasks; Quick Write dictates anywhere", "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"}, {"icon": "chip", "text": "Loyal 6GB: 27B ternary model in a 6 GB file", "url": "https://huggingface.co/LoyalAI/loyal-6gb"}], "note": "", "sections": [{"id": "news", "label": "News", "items": [{"title": "Claude Code best practices have moved from the prompt to your setup", "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/", "kind": "Guide", "blurb": "Anthropic's updated Claude Code guide: steering, approving, checking and orchestrating long sessions.", "points": ["The Claude Code team says best practice is now about your setup (safety, verification, orchestration), not about wording the prompt.", "Sessions now run for hours, often several at once or in the cloud, so approvals and checks must be built in instead of done by hand.", "The guide has four parts: steering, approving, checking and orchestrating. You can paste it into your session; it has copyable example prompts and one that sets it all up.", "Steering tip: with newer models like Opus 5.5, remove old IMPORTANT / NEVER lines from CLAUDE.md, since they can push the model off track.", "The article mentions a command to find outdated instructions in your CLAUDE.md."], "meta": "claude.dev", "date": "2026-12-17", "time": "01:00", "img": "https://claude.dev/blog/rethinking-claude-code-best-practices/og.png"}, {"title": "Claude voice mode can now run tasks, plus dictation into any app", "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/", "kind": "Article", "blurb": "Claude voice can build documents and spreadsheets; Quick Write dictates into other desktop apps (beta).", "points": ["Voice mode can now take tasks (make a presentation, write a document, update a spreadsheet) and you can keep talking while Claude works. Pro, Max, Ultra and Team.", "Quick Write (beta, Free/Pro/Max/Ultra; Windows, Mac, Linux): hold a shortcut to dictate into almost any app or site, except terminals and password fields.", "A second shortcut drafts a reply from a spoken instruction; you can then restyle or shorten it.", "Anthropic says audio isn't stored, no screenshots are taken, and dictation isn't used for training unless flagged for safety review.", "Dictation now covers 60 languages (was 23) and voice mode 50 (was 15). Live translation is in beta on iOS and Android for Pro, Max and Ultra."], "meta": "TechCrunch", "date": "2026-12-17", "time": "19:00", "img": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675"}, {"title": "Mistral releases open-weight Mistral 5 Nano and Flash", "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/", "kind": "Article", "blurb": "Two open-weight models: Nano runs on one H100, Flash is a 422B MoE for agents and coding.", "points": ["Mistral Nano and Mistral Flash 5 are open-weight, released Thursday and pretrained from scratch together with Nvidia.", "Mistral says Nano is on par with Claude Haiku 5.5 and beats Thinking Machines' Inkling 2 Small with six times fewer parameters; it targets high-volume work like document analysis.", "Flash 5 is 422B parameters, on par with DeepSeek V4.1 Flash but behind Kimi K3.1, per Mistral. It is aimed at finance, agentic engineering and cyber defense.", "Hardware: Nano on a single H100; Flash needs eight H100s, four H200s or two B200/B300s. Mistral stresses on-prem use for data control."], "meta": "TechCrunch", "date": "2026-12-17", "time": "19:29", "img": "https://techcrunch.com/wp-content/uploads/2026/03/GettyImages-2264771189.jpg?resize=1200,800"}, {"title": "Thinking Machines opens a free preview of Inkling Interaction", "url": "https://thinkingmachines.ai/news/inkling-interaction/", "kind": "Website", "blurb": "A real-time voice, video and screen model that talks and listens at once; free US web demo.", "points": ["Inkling Interaction is always on: it follows what you say, see and do, and decides when to speak or stay quiet.", "It can fork background agent tasks (search, build) and merge results into the live conversation.", "Free web playground for people in the US; the Interaction API is a waitlist for design partners now, wider access later.", "MCP tool access is only offered through the API, not the playground, for security reasons.", "Demos: a math tutor, a clinician's note assistant, a screen-sharing guide for Mac settings, and building a chart, 3D model and web page by voice."], "meta": "Thinking Machines", "date": "2026-12-18", "time": "01:25", "img": "https://thinkingmachines.ai/news/inkling-interaction/images/cover-social.jpg"}, {"title": "GitHub MCP server can list Code Quality findings", "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/", "kind": "Release notes", "blurb": "New list_code_quality_findings tool lets agents triage GitHub Code Quality findings.", "points": ["The GitHub MCP server gains a list_code_quality_findings tool.", "Agents can list open or dismissed findings, sort newest or oldest and page through them, then call get_code_quality_finding for details and fix.", "Enable the code_quality toolset in your GitHub MCP server configuration.", "Needs GitHub Code Quality enabled on the repo; available on Team and Enterprise Cloud, not Enterprise Server."], "meta": "GitHub Changelog", "date": "2026-12-17", "time": "22:38", "img": "https://blog.github.com/changelog-social/improvements.jpg"}, {"title": "Copilot in the cloud can load your skills and agents from dotfiles", "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/", "kind": "Release notes", "blurb": "Push personal skills, custom agents and instructions to a dotfiles repo; cloud sessions pick them up.", "points": ["Copilot in the cloud reads a .copilot folder from your dotfiles repository (the same one used for Codespaces dotfiles).", "Personal skills, custom agents and custom instructions use the same folder structure as your local ~/.copilot.", "Setup: pick the dotfiles repo in Copilot cloud settings and enable 'Sync your customizations to the cloud'.", "Works across clients including github.com and GitHub Mobile; skills show in the Installed tab, agents in the agent picker."], "meta": "GitHub Changelog", "date": "2026-12-17", "time": "18:45", "img": "https://blog.github.com/media/changelog/sync-your-copilot-customizations-to-the-cloud-with-dotfiles/header.jpg"}, {"title": "tokenizers v1.0.0: up to 50x faster", "url": "https://huggingface.co/blog/tokenizers-v1-release", "kind": "Article", "blurb": "Hugging Face's tokenizers library hits 1.0 with big speedups and the same token ids in 99.99% of encodes.", "points": ["Version 1.0.0 is up to 50x faster than 0.23 for single-thread encoding.", "Token ids match in 99.99% of encodes, so it is a near drop-in speedup for most pipelines.", "Speedups come from SIMD pre-tokenizing, perfect-hash vocabulary lookups and zero allocations on the hot path.", "Quick starts for Python, Rust and JavaScript, plus a migration guide for 0.x users."], "meta": "Hugging Face", "date": "2026-12-17", "time": "01:00", "img": "https://huggingface.co/blog/assets/tokenizers-v1-release/thumbnail.gif"}, {"title": "Hamel Husain: understand AI benchmarks by reading traces", "url": "https://hamel.dev/blog/posts/benchmarks/index.html", "kind": "Guide", "blurb": "Examples of broken benchmark tasks and graders, and why to read traces before trusting scores.", "points": ["Hamel Husain and Antaripa Saha read agent traces from public benchmarks and found flaws, such as graders that fail valid answers or overwrite agent work.", "Examples include impossible tasks graded by exit code and agents that fetch the answer key (OSWorld).", "Averaging three attempts can hide all-or-nothing variance (GDPx).", "Cited: unstated requirements lifted one model on Terminal-Bench 4 from 63% to 89%. Lesson: check traces before choosing a model by leaderboard."], "meta": "hamel.dev", "date": "2026-12-17", "time": "01:00", "img": "https://hamel.dev/blog/posts/benchmarks/images/cover-v2.png"}, {"title": "Granite Switch 4.1.2: small adapters for routing and agent checks", "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2", "kind": "Article", "blurb": "IBM's Granite adapters improve decisions and add MCP tools for hallucination and citation checks.", "points": ["The retrained Decision adapter lifts the 30B LoRA from 53.8 to 67.6 overall and the 8B from 48.2 to 64.4 on the Jev Decision Index.", "IBM says AskIBM used it to route requests faster than a frontier model.", "A set of agent adapter functions (query clarification, answerability check, hallucination detection, citation generation) is offered as an MCP server.", "They can be used by any tool-calling model or agent, including closed frontier models."], "meta": "Hugging Face", "date": "2026-12-17", "time": "18:52", "img": "https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/NJ8ktkGyLA3eZ5bAJjnkQ.png"}]}, {"id": "repos", "label": "Projects", "items": [{"title": "google-gemini/gemini-skills", "url": "https://github.com/google-gemini/gemini-skills", "blurb": "Official skills that teach coding agents correct Gemini API and SDK usage.", "points": ["A library of skills for building apps with the Gemini API, SDK and model interactions, covering what models don't know about newer SDKs.", "Google reports its skill raised correct API code to 87% with Gemini 3 Flash and 96% with Gemini 3.1 Pro.", "The gemini-api-dev skill covers the Interactions and Decisions APIs; the Vertex AI skill moved to skills/cloud/gemini-api.", "A useful model for writing your own skills for a fast-changing SDK."], "meta": "Python", "fig": "+338 today", "sub": "★ 6.2k", "date": "2026-12-18", "time": "10:56", "img": "https://opengraph.githubassets.com/1/google-gemini/gemini-skills"}, {"title": "microsoft/Agensh", "url": "https://github.com/microsoft/Agensh", "blurb": "Open-source multi-agent harness with no central orchestrator, scaling to 1,024 agents.", "points": ["Agents find and claim sub-tasks, share findings, verify results and merge progress asynchronously without an orchestrator.", "On five hard ProgramBench tasks, pass rate rose from 19.31% with 1 agent to 28.78% with 128 agents (about 49% relative).", "Supports Copilot, Codex, Claude Code and Pi as single-agent backends.", "Agensh 1.5 was released on 2026-12-15; the repo has the harness, launch scripts and a reproduction guide."], "meta": "Python", "fig": "+250 today", "sub": "★ 1.3k", "date": "2026-12-18", "time": "10:56", "img": "https://opengraph.githubassets.com/1/microsoft/Agensh"}]}, {"id": "models", "label": "Models", "items": [{"title": "mistralai/NemoChonk-Nano-95B-A7B-Preview", "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview", "blurb": "Mistral 5 Nano: 95B MoE, 6.7B active, 1M context, text and image input.", "points": ["95.2B total and 6.7B active parameters, MXFP4 precision, 1M-token context, text and image in, text out.", "Tunable reasoning effort (low, high, max).", "The card lists one H100 or H200 as the hardware, so it is too big for a 32 GB RTX 5090 without heavy offloading.", "First model pretrained jointly with NVIDIA through the Nemotron Coalition; a preview release."], "meta": "Multimodal text generation", "fig": "1.1k likes", "date": "2026-12-18", "time": "10:56", "img": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/mistralai/NemoChonk-Nano-95B-A7B-Preview.png"}, {"title": "mistralai/NemoChonk-Flash-422B-A24B-Preview", "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview", "blurb": "Mistral 5 Flash: 422B MoE, 24B active, strong at agentic and coding work.", "points": ["422.1B total and 24.1B active parameters, 1M-token context, text and image input.", "The card highlights agentic and coding workloads, multi-step tool use and long-horizon tasks.", "Hardware: 8xH100, 4xH200, 2xB200 or 2xB300, so server-class only.", "Reasoning effort is selectable (low, high, max)."], "meta": "Multimodal text generation", "fig": "409 likes", "date": "2026-12-18", "time": "10:56", "img": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/mistralai/NemoChonk-Flash-422B-A24B-Preview.png"}, {"title": "LoyalAI/loyal-6gb", "url": "https://huggingface.co/LoyalAI/loyal-6gb", "blurb": "27B ternary model in a 6.16 GB GGUF, built for local assistants and tool calls.", "points": ["26.9B parameters with ternary weights (-1, 0, +1): the whole GGUF is 6.16 GB, 8.7x smaller than 16-bit.", "262K context, thinking mode and tool calls; built on Qwen 3.8 27B.", "The card reports IFEval 91.8 vs 91.3 for the full 16-bit base model.", "First checkpoint; training is still ongoing. At 6 GB it fits easily on a 32 GB GPU."], "meta": "Text generation", "fig": "443 likes", "date": "2026-12-18", "time": "10:56", "img": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/LoyalAI/loyal-6gb.png"}]}, {"id": "videos", "label": "Videos", "items": [{"title": "My New Favorite Skill Is Effortless", "url": "https://www.youtube.com/watch?v=oOSVfJ3PUIs", "blurb": "Theo shows a Claude Code skill that helps you get back into work, not only run autonomously.", "meta": "Theo - t3.gg", "date": "2026-12-17", "time": "14:00", "img": "https://i.ytimg.com/vi/oOSVfJ3PUIs/maxresdefault.jpg"}, {"title": "Hydra Flash - Perplexity’s New Model & Agent Pattern", "url": "https://www.youtube.com/watch?v=vhDvDi0n1JM", "blurb": "Sam Witteveen on Perplexity's Hydra Flash and the pattern of several cheap agents beating one.", "meta": "Sam Witteveen", "date": "2026-12-17", "time": "15:00", "img": "https://i.ytimg.com/vi/vhDvDi0n1JM/maxresdefault.jpg"}, {"title": "How CodeRabbit tested GPT-6.3 Astra on thousands of pull requests", "url": "https://www.youtube.com/watch?v=OdtnEOckO10", "blurb": "CodeRabbit replays thousands of open-source pull requests to measure GPT-6.3 Astra on code review.", "meta": "OpenAI", "date": "2026-12-17", "time": "19:00", "img": "https://i.ytimg.com/vi/OdtnEOckO10/maxresdefault.jpg"}, {"title": "Build a Personal Agent with Exa Search — Jakub Hojsan, Exa", "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg", "blurb": "Talk on a personal agent with web search, memory, browser access and messaging.", "meta": "AI Engineer", "date": "2026-12-17", "time": "15:00", "img": "https://i.ytimg.com/vi/ENfIOhcxbWg/maxresdefault.jpg"}, {"title": "What’s new for ChatGPT plugin developers", "url": "https://www.youtube.com/watch?v=bu_S9DR5cjs", "blurb": "OpenAI on what's new for the 25,000+ plugins built for ChatGPT and Codex.", "meta": "OpenAI", "date": "2026-12-18", "time": "02:18", "img": "https://i.ytimg.com/vi/bu_S9DR5cjs/maxresdefault.jpg"}, {"title": "Mistral 5 Flash & Nano are the new Open-weights king? (Fully Tested)", "url": "https://www.youtube.com/watch?v=5dOI_U5iAwo", "blurb": "AICodeKing tests Mistral 5 Flash and Nano as open-weight models.", "meta": "AICodeKing", "date": "2026-12-18", "time": "08:15", "img": "https://i.ytimg.com/vi/5dOI_U5iAwo/maxresdefault.jpg"}, {"title": "Duckle Hands-On: Clean Messy Data for AI Locally", "url": "https://www.youtube.com/watch?v=RXsD0cBquOg", "blurb": "Local tutorial on cleaning messy data for AI with Duckle.", "meta": "Fahd Mirza", "date": "2026-12-18", "time": "07:00", "img": "https://i.ytimg.com/vi/RXsD0cBquOg/maxresdefault.jpg"}]}], "edition": "2026-12-18", "added": 21}</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const VIEWS = [
+  { id: "news", label: "News", from: ["news", "videos"] },
+  { id: "projects", label: "Projects", from: ["repos", "models"] },
+  { id: "skills", label: "Skills", from: ["skills"] },
+];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null && text !== "") e.textContent = String(text);
+  return e;
+};
+const httpsUrl = u => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch { return null; } };
+const longDay = ymd => new Date(ymd + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+const time = d => d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+const arr = s => (Array.isArray(s?.items) ? s.items : []).filter(i => httpsUrl(i.img)); // entries without an image are not shown
+const key = i => String(i.date || "") + String(i.time || "");
+const newestFirst = list => [...list].sort((a, b) => key(b).localeCompare(key(a)));
+const byId = Object.fromEntries((DATA.sections || []).map(s => [s.id, s]));
+
+// What a post is, shown on its image. An edition item may set "kind"; otherwise it follows from the section and source.
+const KINDS = { videos: "Video", repos: "Repo", models: "Model", skills: "Skill" };
+const KIND_ICONS = { // 16px line icons; unknown kinds use the article icon
+  Video: '<path d="M4.5 2.8v10.4L13 8z" fill="currentColor" stroke="none"/>',
+  Article: '<path d="M4 1.8h5l3 3v9.4H4z"/><path d="M9 1.8v3h3M6.2 8.5h3.6M6.2 11h3.6"/>',
+  "Release notes": '<path d="M2.8 4.5h.4M6 4.5h7.2M2.8 8h.4M6 8h7.2M2.8 11.5h.4M6 11.5h7.2"/>',
+  Repo: '<path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/>',
+  Model: '<path d="M8 1.8 13.5 5v6L8 14.2 2.5 11V5z"/><path d="M2.5 5 8 8.2 13.5 5M8 8.2v6"/>',
+  Skill: '<path d="M9 1.8 3.5 9H8l-1 5.2L12.5 7H8z"/>',
+  Website: '<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 1.7 2.6 3.7 2.6 6S9.8 12.3 8 14c-1.8-1.7-2.6-3.7-2.6-6S6.2 3.7 8 2z"/>',
+  Guide: '<path d="M2.5 3.5c2-.8 3.8-.6 5.5.8 1.7-1.4 3.5-1.6 5.5-.8v9c-2-.8-3.8-.6-5.5.8-1.7-1.4-3.5-1.6-5.5-.8zM8 4.3v9"/>',
+  Paper: '<path d="M4 1.8h5l3 3v9.4H4z"/><path d="M9 1.8v3h3"/>',
+  Thread: '<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/>',
+};
+const kindIcon = k => {
+  const t = document.createElement("template");
+  t.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (KIND_ICONS[k] || KIND_ICONS.Article) + "</svg>";
+  return t.content.firstChild;
+};
+const kindOf = i => i.kind || KINDS[i.src] || (/release notes|changelog/i.test(i.meta || "") || /^Claude Code \d/.test(i.title || "") ? "Release notes" : "Article");
+
+function mediaOf(item, eager) {
+  const m = el("div", "media");
+  const img = el("img");
+  img.src = httpsUrl(item.img); img.alt = ""; img.width = 640; img.height = 360;
+  img.loading = eager ? "eager" : "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+  if (/^https:\/\/(opengraph\.githubassets\.com|cdn-thumbnails\.huggingface\.co)\//.test(img.src)) img.className = "fit"; // GitHub and Hugging Face cards: show them whole
+  m.append(img);
+  const badge = el("span", "kind"), kind = kindOf(item);
+  badge.append(kindIcon(kind), [kind, item.src === "videos" && item.fig].filter(Boolean).join(" · "));
+  m.append(badge);
+  return m;
+}
+
+function metaOf(item) {
+  const parts = item.src === "repos" ? [item.meta, item.fig, item.sub] : item.src === "skills" || item.src === "models" ? [item.meta, item.fig] : [item.meta];
+  const meta = el("div", "post-meta");
+  meta.append(el("span", "post-src", parts.filter(Boolean).join(" · ")));
+  return meta;
+}
+
+function titleOf(item, tag, cls) {
+  const t = el(tag, cls);
+  const text = String(item.title || "");
+  if ((item.src === "repos" || item.src === "models") && text.includes("/")) {
+    const [own, ...rest] = text.split("/");
+    t.append(el("span", "own", own + "/"), rest.join("/"));
+  } else t.append(text);
+  return t;
+}
+
+const pointsOf = item => (Array.isArray(item.points) ? item.points : []).map(p => String(p).trim()).filter(Boolean);
+
+// Links an item: its key points open in the reader; items without points and modified clicks open the original.
+function linkTo(a, item) {
+  a.href = httpsUrl(item.url); a.target = "_blank"; a.rel = "noopener noreferrer";
+  if (pointsOf(item).length) a.addEventListener("click", e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openReader(item);
+  });
+  return a;
+}
+function card(item, eager) {
+  const c = httpsUrl(item.url) ? linkTo(el("a", "post"), item) : el("div", "post");
+  const m = mediaOf(item, eager);
+  m.firstChild.addEventListener("error", () => c.remove()); // no image, no post
+  const body = el("div", "post-body");
+  body.append(metaOf(item), titleOf(item, "div", "t"));
+  if (item.blurb) body.append(el("div", "b", item.blurb));
+  c.append(m, body);
+  return c;
+}
+
+// Reader: a picked item's key points in the app's own design, with the original one tap away. Back closes it.
+const reader = $("reader");
+const SITES = { "github.com": "GitHub", "huggingface.co": "Hugging Face", "youtube.com": "YouTube" };
+function openReader(item) {
+  const href = httpsUrl(item.url);
+  const host = new URL(href).hostname.replace(/^www\./, "");
+  const link = el("a", "original", item.src === "news" ? "Read the full article" : "Open on " + (SITES[host] || host));
+  const arrow = document.createElement("template");
+  arrow.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 4.5h5.5V10"/></svg>';
+  link.append(arrow.content.firstChild);
+  link.href = href; link.target = "_blank"; link.rel = "noopener noreferrer";
+  const list = el("ul", "points");
+  list.append(...pointsOf(item).map(p => el("li", "", p)));
+  const title = titleOf(item, "h2", "reader-title");
+  title.id = "readerTitle";
+  $("readerBody").replaceChildren(mediaOf(item, true), metaOf(item), title, ...(item.blurb ? [el("p", "lead", item.blurb)] : []), list, link);
+  $("readerBack").textContent = "Back to " + (VIEWS.find(v => v.id === current) || VIEWS[0]).label;
+  reader.hidden = false;
+  reader.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  history.pushState({ reader: true }, "");
+}
+addEventListener("popstate", () => { reader.hidden = true; document.body.style.overflow = ""; });
+$("readerClose").addEventListener("click", () => history.back());
+addEventListener("keydown", e => { if (e.key === "Escape" && !reader.hidden) history.back(); });
+
+// Only the selected tab's posts are shown; the choice is remembered on this device.
+const store = { get: () => { try { return localStorage.getItem("tab"); } catch { return null; } },
+                set: v => { try { localStorage.setItem("tab", v); } catch {} } };
+const known = id => VIEWS.some(v => v.id === id) ? id : null;
+let current = known(location.hash.slice(1)) || known(store.get()) || "news";
+
+function select(id) {
+  const dir = VIEWS.findIndex(v => v.id === id) - VIEWS.findIndex(v => v.id === current);
+  current = id;
+  store.set(id);
+  renderView();
+  if (dir) $("main").firstChild.classList.add(dir > 0 ? "in-next" : "in-prev"); // slide in from the side we're moving to
+  const top = $("top").offsetTop;
+  if (window.scrollY > top) window.scrollTo(0, top);
+}
+
+function renderView() {
+  $("tabs").replaceChildren(...VIEWS.map(v => {
+    const b = el("button", "", v.label);
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", v.id === current);
+    b.addEventListener("click", () => select(v.id));
+    return b;
+  }));
+  const v = VIEWS.find(x => x.id === current);
+  const sec = el("section");
+  sec.setAttribute("role", "tabpanel");
+  const items = newestFirst(v.from.flatMap(id => arr(byId[id]).map(i => ({ ...i, src: id }))));
+  if (items.length) {
+    const wall = el("div", "wall");
+    wall.append(...items.map((i, n) => card(i, n < 2)));
+    sec.append(wall);
+  } else sec.append(el("p", "empty", "Nothing here for this day."));
+  $("main").replaceChildren(sec);
+}
+
+// Header
+const at = new Date(DATA.updatedAt);
+const shown = VIEWS.flatMap(v => v.from.flatMap(id => arr(byId[id])));
+const total = shown.length;
+const minutes = Math.max(1, Math.round(shown.reduce((n, i) => n + `${i.title} ${i.blurb || ""}`.split(/\s+/).length, 0) / 230));
+$("day").textContent = longDay(DATA.edition);
+$("stat").textContent = [total + " picks from the last 24 hours", minutes + " min read", DATA.added && DATA.added < total ? DATA.added + " new" : ""].filter(Boolean).join(" · ");
+// Topic icons for the highlights: [hue, svg paths]. Unknown or missing icons fall back to "news".
+const ICONS = {
+  news: [220, '<rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>'],
+  code: [250, '<rect x="2" y="3" width="12" height="10" rx="2"/><path d="m5 6.5 2 1.5-2 1.5M8.5 10h2.5"/>'],
+  model: [275, '<path d="M8 2.5c.5 2.8 2.2 4.5 5 5-2.8.5-4.5 2.2-5 5-.5-2.8-2.2-4.5-5-5 2.8-.5 4.5-2.2 5-5z"/>'],
+  chip: [170, '<rect x="4" y="4" width="8" height="8" rx="1.5"/><path d="M6.5 2v2M9.5 2v2M6.5 12v2M9.5 12v2M2 6.5h2M2 9.5h2M12 6.5h2M12 9.5h2"/>'],
+  price: [35, '<path d="M2.5 8.5v-5a1 1 0 0 1 1-1h5l5 5a1 1 0 0 1 0 1.4l-4.6 4.6a1 1 0 0 1-1.4 0z"/><circle cx="5.5" cy="5.5" r="1"/>'],
+  law: [10, '<path d="M8 2.5v11M5.5 13.5h5M3 4.5h10M3 4.5 1.5 8.5a1.6 1.6 0 0 0 3 0zM13 4.5l-1.5 4a1.6 1.6 0 0 0 3 0z"/>'],
+  shield: [145, '<path d="M8 2.5 3 4.5v3.5c0 3 2.2 4.8 5 5.5 2.8-.7 5-2.5 5-5.5V4.5z"/>'],
+  video: [350, '<rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="M7 6.3v3.4L9.8 8z"/>'],
+};
+const brief = (Array.isArray(DATA.brief) ? DATA.brief : String(DATA.brief || "").split(/(?<=\.)\s+/))
+  .map(l => (l && typeof l === "object" ? l : { text: l }))
+  .map(l => ({ icon: ICONS[l.icon] ? l.icon : "news", text: String(l.text || "").trim().replace(/\.$/, ""), url: l.url }))
+  .filter(l => l.text);
+$("brief").replaceChildren(...brief.map(l => {
+  const ico = el("span", "ico");
+  ico.style.setProperty("--h", ICONS[l.icon][0]);
+  ico.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[l.icon][1] + "</svg>";
+  const li = el("li");
+  const item = l.url && shown.find(i => i.page === l.url || i.url === l.url); // a highlight opens the item it's about
+  const row = item && httpsUrl(item.url) ? li.appendChild(linkTo(el("a"), item)) : li;
+  row.append(ico, el("span", "", l.text));
+  return li;
+}));
+let briefOpen = true;
+try { briefOpen = localStorage.getItem("brief") !== "closed"; } catch {}
+function showBrief() {
+  $("brief").hidden = !brief.length || !briefOpen;
+  $("briefBtn").hidden = !brief.length;
+  $("briefBtn").setAttribute("aria-expanded", briefOpen);
+  $("briefBtn").title = briefOpen ? "Hide highlights" : "Show highlights";
+  $("briefBtn").setAttribute("aria-label", $("briefBtn").title);
+}
+$("briefBtn").addEventListener("click", () => {
+  briefOpen = !briefOpen;
+  try { localStorage.setItem("brief", briefOpen ? "open" : "closed"); } catch {}
+  showBrief();
+});
+showBrief();
+const isIndex = !location.pathname.endsWith(DATA.edition + ".html");
+const note = isIndex && Date.now() - at > 30 * 3600e3 ? "Last updated " + longDay(DATA.edition) + ". Today's refresh hasn't landed yet." : DATA.note;
+if (note) { $("notice").textContent = note; $("notice").hidden = false; }
+renderView();
+
+// Horizontal swipes (dir -1 = to the left, 1 = to the right): on the posts they switch tabs; in the reader, a swipe right goes back.
+function onSwipe(area, handler) {
+  let touch = null;
+  area.addEventListener("touchstart", e => { const t = e.touches[0]; touch = { x: t.clientX, y: t.clientY, at: Date.now() }; }, { passive: true });
+  area.addEventListener("touchend", e => {
+    if (!touch) return;
+    const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y, quick = Date.now() - touch.at < 800;
+    touch = null;
+    if (quick && Math.abs(dx) >= 60 && Math.abs(dx) >= 1.5 * Math.abs(dy)) handler(dx < 0 ? -1 : 1);
+  }, { passive: true });
+}
+onSwipe($("main"), dir => { const next = VIEWS[VIEWS.findIndex(v => v.id === current) - dir]; if (next) select(next.id); });
+onSwipe(reader, dir => { if (dir > 0 && !reader.hidden) history.back(); });
+
+// Install as an app: Chrome on Android offers its own prompt; iPhone needs Share > Add to Home Screen.
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+let installPrompt = null;
+const hideInstall = () => { $("install").hidden = true; };
+addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
+  if (!standalone) $("install").hidden = false;
+});
+$("installBtn").addEventListener("click", async () => {
+  if (!installPrompt) { // iPhone: installing goes through Safari's Share menu
+    $("installText").textContent = "Tap Share, then Add to Home Screen";
+    $("installBtn").hidden = true;
+    return;
+  }
+  installPrompt.prompt();
+  await installPrompt.userChoice.catch(() => null);
+  installPrompt = null;
+  hideInstall();
+});
+addEventListener("appinstalled", hideInstall);
+if (!standalone && /iPhone|iPad/.test(navigator.userAgent)) $("install").hidden = false;
+
+// Theme: follows the system until toggled; the choice is remembered on this device.
+const root = document.documentElement;
+const syncThemeColor = () => { if (root.dataset.theme) document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = root.dataset.theme === "dark" ? "#0D0E10" : "#FFFFFF"; }); };
+syncThemeColor();
+$("themeBtn").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  syncThemeColor();
+});
+
+const openPicker = () => { try { $("pick").showPicker(); } catch { $("pick").focus(); } };
+
+// Past days: archive/days.json lists every saved edition.
+const pick = $("pick");
+pick.addEventListener("click", openPicker); // desktop browsers open the calendar only on request
+pick.value = DATA.edition;
+pick.max = DATA.edition;
+fetch("archive/days.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).catch(() => []).then(days => {
+  if (!Array.isArray(days) || !days.length) return;
+  pick.min = days[0];
+  pick.max = days[days.length - 1];
+  // Swiping across the header moves one day: to the right for the day before, to the left for the day after.
+  onSwipe(document.querySelector(".mast"), dir => {
+    const at = days.indexOf(DATA.edition), d = days[at - dir];
+    if (at >= 0 && d) location.href = d === days[days.length - 1] ? "index.html" : "archive/" + d + ".html";
+  });
+  pick.addEventListener("change", () => {
+    const d = pick.value;
+    if (!d || d === DATA.edition) return;
+    if (days.includes(d)) location.href = "archive/" + d + ".html";
+    else { $("notice").textContent = "No edition was saved for " + longDay(d) + "."; $("notice").hidden = false; pick.value = DATA.edition; }
+  });
+});
+
+</script>
+</body>
+</html>

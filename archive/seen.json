@@ -3586,5 +3586,89 @@
 "https://www.youtube.com/watch?v=QXVfdW31xPY": {
 "date": "2026-12-17",
 "title": "Fish Audio Realtime-1 Mini: open-weight voice agent that knows when to talk"
+},
+"https://claude.dev/blog/rethinking-claude-code-best-practices": {
+"date": "2026-12-18",
+"title": "Claude Code best practices have moved from the prompt to your setup"
+},
+"https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice": {
+"date": "2026-12-18",
+"title": "Claude voice mode can now run tasks, plus dictation into any app"
+},
+"https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models": {
+"date": "2026-12-18",
+"title": "Mistral releases open-weight Mistral 5 Nano and Flash"
+},
+"https://thinkingmachines.ai/news/inkling-interaction": {
+"date": "2026-12-18",
+"title": "Thinking Machines opens a free preview of Inkling Interaction"
+},
+"https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server": {
+"date": "2026-12-18",
+"title": "GitHub MCP server can list Code Quality findings"
+},
+"https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles": {
+"date": "2026-12-18",
+"title": "Copilot in the cloud can load your skills and agents from dotfiles"
+},
+"https://huggingface.co/blog/tokenizers-v1-release": {
+"date": "2026-12-18",
+"title": "tokenizers v1.0.0: up to 50x faster"
+},
+"https://hamel.dev/blog/posts/benchmarks/index.html": {
+"date": "2026-12-18",
+"title": "Hamel Husain: understand AI benchmarks by reading traces"
+},
+"https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2": {
+"date": "2026-12-18",
+"title": "Granite Switch 4.1.2: small adapters for routing and agent checks"
+},
+"https://github.com/google-gemini/gemini-skills": {
+"date": "2026-12-18",
+"title": "google-gemini/gemini-skills"
+},
+"https://github.com/microsoft/Agensh": {
+"date": "2026-12-18",
+"title": "microsoft/Agensh"
+},
+"https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview": {
+"date": "2026-12-18",
+"title": "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+},
+"https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview": {
+"date": "2026-12-18",
+"title": "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+},
+"https://huggingface.co/LoyalAI/loyal-6gb": {
+"date": "2026-12-18",
+"title": "LoyalAI/loyal-6gb"
+},
+"https://www.youtube.com/watch?v=oOSVfJ3PUIs": {
+"date": "2026-12-18",
+"title": "My New Favorite Skill Is Effortless"
+},
+"https://www.youtube.com/watch?v=vhDvDi0n1JM": {
+"date": "2026-12-18",
+"title": "Hydra Flash - Perplexity’s New Model & Agent Pattern"
+},
+"https://www.youtube.com/watch?v=OdtnEOckO10": {
+"date": "2026-12-18",
+"title": "How CodeRabbit tested GPT-6.3 Astra on thousands of pull requests"
+},
+"https://www.youtube.com/watch?v=ENfIOhcxbWg": {
+"date": "2026-12-18",
+"title": "Build a Personal Agent with Exa Search — Jakub Hojsan, Exa"
+},
+"https://www.youtube.com/watch?v=bu_S9DR5cjs": {
+"date": "2026-12-18",
+"title": "What’s new for ChatGPT plugin developers"
+},
+"https://www.youtube.com/watch?v=5dOI_U5iAwo": {
+"date": "2026-12-18",
+"title": "Mistral 5 Flash & Nano are the new Open-weights king? (Fully Tested)"
+},
+"https://www.youtube.com/watch?v=RXsD0cBquOg": {
+"date": "2026-12-18",
+"title": "Duckle Hands-On: Clean Messy Data for AI Locally"
 }
 }
