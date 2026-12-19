@@ -3670,5 +3670,85 @@
 "https://www.youtube.com/watch?v=RXsD0cBquOg": {
 "date": "2026-12-18",
 "title": "Duckle Hands-On: Clean Messy Data for AI Locally"
+},
+"https://openai.com/index/introducing-gpt-live-1-2": {
+"date": "2026-12-19",
+"title": "GPT-Live-1.2: ChatGPT voice now sees live video and your screen"
+},
+"https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents": {
+"date": "2026-12-19",
+"title": "Gemini Helium: cheap fast model for coding subagents, also in Copilot"
+},
+"https://www.anthropic.com/news/expanding-safeguards-ai-research": {
+"date": "2026-12-19",
+"title": "Anthropic will block LLM pretraining research in its next Opus model"
+},
+"https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control": {
+"date": "2026-12-19",
+"title": "Skydive voice-controlled computer use comes to ChatGPT for Windows"
+},
+"https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents": {
+"date": "2026-12-19",
+"title": "Perplexity for Engineering: model-agnostic coding agents"
+},
+"https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more": {
+"date": "2026-12-19",
+"title": "Hermes Mobile: control your open-source Hermes agent from your phone"
+},
+"https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials": {
+"date": "2026-12-19",
+"title": "GitHub Apps accept Actions OIDC tokens, no private key in secrets"
+},
+"https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ": {
+"date": "2026-12-19",
+"title": "GitHub AI Scan flags weak and classical cryptography"
+},
+"https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026": {
+"date": "2026-12-19",
+"title": "Copilot deprecates several models today, Kimi K3 included"
+},
+"https://research.meta.ai/blog/muse-realtime-voice": {
+"date": "2026-12-19",
+"title": "Meta Muse Realtime Voice: voice model that delegates to your agent"
+},
+"https://siddhantkhare.com/writing/what-happens-after-an-agent-pull-request-merges": {
+"date": "2026-12-19",
+"title": "Study: 13.7% of agent PRs get reverted or fixed within 28 days"
+},
+"https://devin.ai/blog/neon-vs-opus": {
+"date": "2026-12-19",
+"title": "Devin routes tasks from Opus 5.5 to Gemini 4 Neon: what it measured"
+},
+"https://github.com/openhackai/OpenHack": {
+"date": "2026-12-19",
+"title": "openhackai/OpenHack"
+},
+"https://github.com/sybil-solutions/inference-optimisation-skill": {
+"date": "2026-12-19",
+"title": "sybil-solutions/inference-optimisation-skill"
+},
+"https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B": {
+"date": "2026-12-19",
+"title": "meta-models/Muse-Glimmer-1.5-30B"
+},
+"https://huggingface.co/naklecha/caramel-2": {
+"date": "2026-12-19",
+"title": "naklecha/caramel-2"
+},
+"https://huggingface.co/apple/FLiTo": {
+"date": "2026-12-19",
+"title": "apple/FLiTo"
+},
+"https://www.youtube.com/watch?v=XR8DKGE-fMM": {
+"date": "2026-12-19",
+"title": "/swarm is amazing (kinda)"
+},
+"https://www.youtube.com/watch?v=Q9-Jvsr2iJk": {
+"date": "2026-12-19",
+"title": "SmolSwarm: A 9B Agent Swarm on One GPU"
+},
+"https://www.youtube.com/watch?v=QPYTYjiotXQ": {
+"date": "2026-12-19",
+"title": "5 ChatGPT plugins from OpenAI's one-day hackathon"
 }
 }
