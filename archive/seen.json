@@ -3750,5 +3750,33 @@
 "https://www.youtube.com/watch?v=QPYTYjiotXQ": {
 "date": "2026-12-19",
 "title": "5 ChatGPT plugins from OpenAI's one-day hackathon"
+},
+"https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level": {
+"date": "2026-12-20",
+"title": "Anthropic releases Rattle, a language that proves code correct down to machine code"
+},
+"https://the-decoder.com/openais-ai-agents-took-on-more-research-decisions-while-humans-lost-track": {
+"date": "2026-12-20",
+"title": "OpenAI study: Codex made 16x more research design decisions, and humans lost track"
+},
+"https://github.com/sai2fast/zword": {
+"date": "2026-12-20",
+"title": "sai2fast/zword"
+},
+"https://github.com/NVIDIA/NOCA": {
+"date": "2026-12-20",
+"title": "NVIDIA/NOCA"
+},
+"https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B": {
+"date": "2026-12-20",
+"title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+},
+"https://www.youtube.com/watch?v=rULRmRt6UT0": {
+"date": "2026-12-20",
+"title": "GPT-6.3 Astra for Developers"
+},
+"https://www.youtube.com/watch?v=Ri_Mdxh_KPM": {
+"date": "2026-12-20",
+"title": "Gemini Helium is FREE in Antigravity and QUITE GOOD! (Fully Tested)"
 }
 }
