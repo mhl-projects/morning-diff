@@ -3830,5 +3830,65 @@
 "https://www.youtube.com/watch?v=xS8Ff7uLJTE": {
 "date": "2026-12-21",
 "title": "Cohere Transcribe 2"
+},
+"https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning": {
+"date": "2026-12-22",
+"title": "Claude Opus 5.6 and Sonnet 5.6 launch at unchanged prices"
+},
+"https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot": {
+"date": "2026-12-22",
+"title": "Claude Opus 5.6 and Sonnet 5.6 arrive in GitHub Copilot"
+},
+"https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware": {
+"date": "2026-12-22",
+"title": "About 9,100 malicious skills hijack skills.sh trending lists"
+},
+"https://claude.com/changelog/proxy-for-self-hosted-claude-code": {
+"date": "2026-12-22",
+"title": "Self-hosted Agent Proxy for Claude Code (beta)"
+},
+"https://huggingface.co/blog/LiquidAI/lfm3-dflash2": {
+"date": "2026-12-22",
+"title": "LFM3-DFlash2 drafters speed up small models 3-4.5x"
+},
+"https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service": {
+"date": "2026-12-22",
+"title": "Proton Translate: private translation in 75 languages"
+},
+"https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system": {
+"date": "2026-12-22",
+"title": "Pi Roam: open-source platform for shared, long-running agents"
+},
+"https://thenextweb.com/news/antigravity-mobile-app-android-ios-europe": {
+"date": "2026-12-22",
+"title": "Google Antigravity mobile app launches, but not in the EEA"
+},
+"https://github.com/NVIDIA/garak": {
+"date": "2026-12-22",
+"title": "NVIDIA/garak"
+},
+"https://github.com/MengTo/Skills": {
+"date": "2026-12-22",
+"title": "MengTo/Skills"
+},
+"https://www.youtube.com/watch?v=ezKv7ToxU60": {
+"date": "2026-12-22",
+"title": "Opus is back on top?"
+},
+"https://www.youtube.com/watch?v=JZEhiOPv0Fs": {
+"date": "2026-12-22",
+"title": "I Asked Claude Opus 5.6 to Impress Me..."
+},
+"https://www.youtube.com/watch?v=LUknbl8bMIQ": {
+"date": "2026-12-22",
+"title": "THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience)"
+},
+"https://www.youtube.com/watch?v=Q1ZCj4CJ8-o": {
+"date": "2026-12-22",
+"title": "How Qodo uses GPT-6 to improve AI code review"
+},
+"https://www.youtube.com/watch?v=ewlVaxIgn8s": {
+"date": "2026-12-22",
+"title": "Pack Of Pups - A Low Bit Qwen4-35B"
 }
 }
